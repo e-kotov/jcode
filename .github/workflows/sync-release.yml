@@ -68,7 +68,7 @@ jobs:
         run: test "$(uname -m)" = arm64
 
       - name: Check out upstream release
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.UPSTREAM }}
           ref: ${{ needs.check.outputs.tag }}
@@ -77,7 +77,7 @@ jobs:
           fetch-depth: 0
 
       - name: Check out fork files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: fork
 
@@ -127,7 +127,7 @@ jobs:
           echo "$out"
           echo "$out" | grep -F "${TAG#v}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-macos
           path: dist/${{ env.MAC_ARTIFACT }}.tar.gz
@@ -145,7 +145,7 @@ jobs:
         run: test "$(uname -m)" = x86_64
 
       - name: Check out upstream release
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.UPSTREAM }}
           ref: ${{ needs.check.outputs.tag }}
@@ -153,7 +153,7 @@ jobs:
           fetch-depth: 0
 
       - name: Check out fork files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: fork
 
@@ -192,7 +192,7 @@ jobs:
           "$RUNNER_TEMP/jcode-linux-smoke/$LINUX_ARTIFACT" telemetry status --json \
             | python3 -c 'import json,sys; assert json.load(sys.stdin)["enabled"] is False'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-linux
           path: src/dist/${{ env.LINUX_ARTIFACT }}.tar.gz
@@ -205,14 +205,14 @@ jobs:
       TAG: ${{ needs.check.outputs.tag }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist-macos
           path: dist
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist-linux
           path: dist
